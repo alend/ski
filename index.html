@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ski Resorts Master Alen's Shredded</title>
+  <style>
+    :root {
+      --ikon: #e6c55a;
+      --ikon-border: #d4b54c;
+
+      --epic: #e8a173;
+      --epic-border: #c97c4a;
+
+      --indy: #5c9e79;
+      --indy-border: #4c8a67;
+
+      --ink: #16324a;
+      --muted: #5f7180;
+      --card: rgba(255, 255, 255, 0.82);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: linear-gradient(
+        180deg,
+        #b7d2e5 0%,
+        #dfeaf2 40%,
+        #f2ead9 100%
+      );
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: auto;
+      padding: 20px 14px 40px;
+    }
+
+    .hero {
+      padding: 18px 20px 14px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    h1 {
+      margin: 8px 0 10px;
+      text-align: center;
+      font-size: clamp(34px, 4vw, 58px);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .stat {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 12px 14px;
+    }
+
+    .stat strong {
+      font-size: 28px;
+      display: block;
+      line-height: 1;
+    }
+
+    .stat span {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .toolbar {
+      margin: 14px 0;
+      padding: 10px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* unified pill sizing everywhere */
+    .pass-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      width: 78px;
+      height: 32px;
+      padding: 0;
+
+      border-radius: 999px;
+
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      line-height: 1;
+
+      border: 2px solid transparent;
+      box-sizing: border-box;
+    }
+
+    button.filter {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    button.pass-ALL,
+    span.pass-ALL {
+      background: rgba(255, 255, 255, 0.95);
+      border-color: rgba(0, 0, 0, 0.15);
+      color: #1a1a1a;
+    }
+
+    button.pass-IKON,
+    span.pass-IKON {
+      background: var(--ikon);
+      border-color: var(--ikon-border);
+      color: #1a1a1a;
+    }
+
+    button.pass-EPIC,
+    span.pass-EPIC {
+      background: var(--epic);
+      border-color: var(--epic-border);
+      color: #1a1a1a;
+    }
+
+    button.pass-INDY,
+    span.pass-INDY {
+      background: var(--indy);
+      border-color: var(--indy-border);
+      color: #ffffff;
+    }
+
+    button.active {
+      transform: translateY(-1px);
+    }
+
+    .grid {
+      column-count: 3;
+      column-gap: 12px;
+    }
+
+    .card {
+      break-inside: avoid;
+      margin-bottom: 12px;
+      padding: 14px;
+      border-radius: 22px;
+      background: var(--card);
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      line-height: 1.1;
+    }
+
+    .meta {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    ul.resorts {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    li.resort {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.75);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    li.resort:hover {
+      background: #ffffff;
+      transform: translateX(2px);
+    }
+
+    .name {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .elevation {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 1000px) {
+      .grid {
+        column-count: 2;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .grid {
+        column-count: 1;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      h1 {
+        font-size: clamp(28px, 8vw, 42px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>Ski Resorts Master Alen's Shredded</h1>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <section class="toolbar">
+      <div class="filter-group" id="filters"></div>
+    </section>
+
+    <section class="grid" id="grid"></section>
+  </div>
+
+  <script>
+    const resorts = [
+      { continent: "Europe", country: "Bosnia", region: "Sarajevo", resort: "Bjelašnica", pass: "INDY", elevationFt: "6,782", elevationM: "2,067" },
+      { continent: "Europe", country: "Bosnia", region: "Sarajevo", resort: "Jahorina", pass: "INDY", elevationFt: "6,286", elevationM: "1,916" },
+
+      { continent: "North America", country: "USA", region: "California", resort: "Mammoth", pass: "IKON", elevationFt: "11,053", elevationM: "3,369" },
+      { continent: "North America", country: "USA", region: "California", resort: "Palisades", pass: "IKON", elevationFt: "9,050", elevationM: "2,758" },
+      { continent: "North America", country: "USA", region: "California", resort: "Alpine Meadows", pass: "IKON", elevationFt: "8,637", elevationM: "2,632" },
+      { continent: "North America", country: "USA", region: "California", resort: "Northstar", pass: "EPIC", elevationFt: "8,610", elevationM: "2,624" },
+      { continent: "North America", country: "USA", region: "California", resort: "Heavenly", pass: "EPIC", elevationFt: "10,040", elevationM: "3,060" },
+      { continent: "North America", country: "USA", region: "California", resort: "Kirkwood", pass: "EPIC", elevationFt: "9,800", elevationM: "2,987" },
+      { continent: "North America", country: "USA", region: "California", resort: "Sugar Bowl", pass: "INDY", elevationFt: "8,383", elevationM: "2,555" },
+      { continent: "North America", country: "USA", region: "California", resort: "Bear Valley", pass: "INDY", elevationFt: "8,500", elevationM: "2,591" },
+      { continent: "North America", country: "USA", region: "California", resort: "Big Bear", pass: "IKON", elevationFt: "8,805", elevationM: "2,684" },
+      { continent: "North America", country: "USA", region: "California", resort: "Mountain High", pass: "INDY", elevationFt: "8,200", elevationM: "2,499" },
+
+      { continent: "North America", country: "USA", region: "Nevada", resort: "Diamond Peak", pass: "INDY", elevationFt: "8,540", elevationM: "2,603" },
+      { continent: "North America", country: "USA", region: "Nevada", resort: "Mt. Rose", pass: "INDY", elevationFt: "9,700", elevationM: "2,957" },
+
+      { continent: "North America", country: "USA", region: "Colorado", resort: "Vail", pass: "EPIC", elevationFt: "11,570", elevationM: "3,527" },
+      { continent: "North America", country: "USA", region: "Colorado", resort: "Breckenridge", pass: "EPIC", elevationFt: "12,998", elevationM: "3,962" },
+      { continent: "North America", country: "USA", region: "Colorado", resort: "Keystone", pass: "EPIC", elevationFt: "12,408", elevationM: "3,782" },
+      { continent: "North America", country: "USA", region: "Colorado", resort: "Beaver Creek", pass: "EPIC", elevationFt: "11,440", elevationM: "3,487" },
+      { continent: "North America", country: "USA", region: "Colorado", resort: "Copper", pass: "IKON", elevationFt: "12,313", elevationM: "3,753" },
+
+      { continent: "North America", country: "USA", region: "Utah", resort: "Alta", pass: "IKON", elevationFt: "11,068", elevationM: "3,374" },
+      { continent: "North America", country: "USA", region: "Utah", resort: "Snowbird", pass: "IKON", elevationFt: "11,000", elevationM: "3,353" },
+      { continent: "North America", country: "USA", region: "Utah", resort: "The Canyons", pass: "EPIC", elevationFt: "9,990", elevationM: "3,045" },
+      { continent: "North America", country: "USA", region: "Utah", resort: "Park City", pass: "EPIC", elevationFt: "10,026", elevationM: "3,056" },
+      { continent: "North America", country: "USA", region: "Utah", resort: "Deer Valley", pass: "IKON", elevationFt: "9,570", elevationM: "2,917" },
+      { continent: "North America", country: "USA", region: "Utah", resort: "Sundance", pass: "INDY", elevationFt: "8,250", elevationM: "2,515" },
+
+      { continent: "North America", country: "USA", region: "New Mexico", resort: "Taos", pass: "IKON", elevationFt: "12,481", elevationM: "3,804" },
+
+      { continent: "North America", country: "USA", region: "Montana", resort: "Big Sky", pass: "IKON", elevationFt: "11,166", elevationM: "3,403" },
+      { continent: "North America", country: "USA", region: "Montana", resort: "Whitefish", pass: "INDY", elevationFt: "6,817", elevationM: "2,078" },
+
+      { continent: "North America", country: "USA", region: "Oregon", resort: "Mt. Bachelor", pass: "IKON", elevationFt: "9,065", elevationM: "2,763" }
+    ];
+
+    const regionOrder = [
+      "Sarajevo",
+      "California",
+      "Nevada",
+      "Colorado",
+      "Utah",
+      "New Mexico",
+      "Montana",
+      "Oregon"
+    ];
+
+    const filters = ["ALL", "IKON", "EPIC", "INDY"];
+    let active = "ALL";
+
+    const filtersEl = document.getElementById("filters");
+    const statsEl = document.getElementById("stats");
+    const gridEl = document.getElementById("grid");
+
+    filters.forEach(name => {
+      const btn = document.createElement("button");
+      btn.className = `filter pass-pill pass-${name}`;
+      btn.textContent = name;
+
+      if (name === "ALL") btn.classList.add("active");
+
+      btn.onclick = () => {
+        active = name;
+        [...filtersEl.children].forEach(n => n.classList.remove("active"));
+        btn.classList.add("active");
+        render();
+      };
+
+      filtersEl.appendChild(btn);
+    });
+
+    function groupRows(rows) {
+      const map = new Map();
+
+      rows.forEach(r => {
+        if (!map.has(r.region)) {
+          map.set(r.region, {
+            region: r.region,
+            country: r.country,
+            continent: r.continent,
+            items: []
+          });
+        }
+        map.get(r.region).items.push(r);
+      });
+
+      return [...map.values()].sort(
+        (a, b) => regionOrder.indexOf(a.region) - regionOrder.indexOf(b.region)
+      );
+    }
+
+    function stat(value, label) {
+      const d = document.createElement("div");
+      d.className = "stat";
+      d.innerHTML = `<strong>${value}</strong><span>${label}</span>`;
+      return d;
+    }
+
+    function render() {
+      const rows = active === "ALL"
+        ? resorts
+        : resorts.filter(r => r.pass === active);
+
+      const groups = groupRows(rows);
+
+      statsEl.innerHTML = "";
+      gridEl.innerHTML = "";
+
+      const ikon = rows.filter(r => r.pass === "IKON").length;
+      const epic = rows.filter(r => r.pass === "EPIC").length;
+      const indy = rows.filter(r => r.pass === "INDY").length;
+
+      statsEl.appendChild(stat(rows.length, "Resorts"));
+      statsEl.appendChild(stat(new Set(rows.map(r => r.country)).size, "Countries"));
+      statsEl.appendChild(stat(groups.length, "Regions"));
+      statsEl.appendChild(stat(`${ikon}/${epic}/${indy}`, "Ikon / Epic / Indy"));
+
+      groups.forEach(g => {
+        const counts = {};
+
+        g.items.forEach(i => {
+          counts[i.pass] = (counts[i.pass] || 0) + 1;
+        });
+
+        const meta = Object.entries(counts)
+          .map(([k, v]) => `${v} ${k}`)
+          .join(" • ");
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML = `
+          <h2>${g.region}</h2>
+          <div class="meta">${g.country} • ${g.continent} • ${meta}</div>
+        `;
+
+        const ul = document.createElement("ul");  
+        ul.className = "resorts";
+
+        g.items.forEach(i => {
+          const li = document.createElement("li");
+          li.className = "resort";
+
+          li.innerHTML = `
+            <div>
+              <div class="name">${i.resort}</div>
+              <div class="elevation">${i.elevationFt} ft • ${i.elevationM} m</div>
+            </div>
+            <span class="pass-pill pass-${i.pass}">${i.pass}</span>
+          `;
+
+          ul.appendChild(li);
+        });
+
+        card.appendChild(ul);
+        gridEl.appendChild(card);
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
